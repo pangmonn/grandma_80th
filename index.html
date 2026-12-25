@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영순은행 현금인출기</title>
+<meta name="claude:search" content="팔순 잔치용 가족 ATM 화면. 큰 버튼을 눌러 축하 인사를 보고, 가족 사진 3장의 이름을 맞혀 본인인증을 한 뒤 카드를 넣고 용돈을 받는 놀이용 키오스크 웹앱. 흰색과 파란색의 깔끔한 은행 화면에 빨간 버튼 하나로 진행한다. 설정 창에서 사진을 넣는다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 규칙: 빨간색은 '지금 누를 곳'에만 쓴다 */
+:root{color-scheme:light;--blue:#1640b8;--deep:#0e2c86;--sky:#dfe8ff;--ink:#101828;--red:#d4321c;--white:#fff;--u:min(1vw,1.25vh)}
+@media(max-aspect-ratio:1/1){:root{--u:min(1.75vw,1.02vh)}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:500 17px/1.45 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;word-break:keep-all;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid #ffb800;outline-offset:3px}
+h1:focus{outline:0}
+h1{margin:0;font-weight:700;line-height:1.25;font-size:max(30px,calc(var(--u)*6.4));letter-spacing:-.02em}
+p{margin:0;font-size:max(20px,calc(var(--u)*3.1))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*1.2) max(16px,4vw)}
+#logo{background:none;border:0;padding:6px 0;display:flex;align-items:center;gap:.4em;font-weight:700;font-size:max(24px,calc(var(--u)*3.4))}
+#logo svg{width:1.35em;height:1.35em}
+#setup{background:#fff;color:var(--deep);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
+</style>
+<header>
+  <button id="logo" type="button" aria-label="영순은행">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#ff9fb0"><circle cx="20" cy="9" r="8"/><circle cx="30.500" cy="16.600" r="8"/><circle cx="26.500" cy="29" r="8"/><circle cx="13.500" cy="29" r="8"/><circle cx="9.500" cy="16.600" r="8"/></g><circle cx="20" cy="20" r="7" fill="#fff"/></svg>
+    영순은행
+  </button>
+  <button id="setup" type="button" hidden>사진 넣기</button>
+</header>
+
+<style>
+main{overflow:auto;position:relative}
+section{min-height:100%;display:grid;align-items:center;gap:calc(var(--u)*3);padding:calc(var(--u)*3) max(16px,5vw);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+section>*{position:relative;z-index:1}
+section>div{display:grid;gap:calc(var(--u)*2.2)}
+section>svg{width:100%;height:calc(var(--u)*46);position:relative}
+.blue{background:var(--blue);color:#fff}
+.mid{background:var(--sky)}
+#home h1{font-size:max(38px,calc(var(--u)*8.4))}
+@media(max-aspect-ratio:1/1){section{grid-template-columns:minmax(0,1fr);text-align:center;align-content:center}section>svg{height:calc(var(--u)*30)}}
+</style>
+<main>
+<section id="home" class="blue" data-act="여기를 눌러 주세요" data-say="안녕하세요, 유영순 님. 아래 빨간 버튼을 눌러 주세요.">
+  <div><h1 tabindex="-1">안녕하세요,<br>유영순 님</h1><p>영순은행에 오신 것을 환영합니다.</p></div>
+  <svg viewBox="0 0 400 400" role="img" aria-label="영순은행 통장">
+    <g transform="rotate(-8 200 200)">
+      <path d="M98 62h230a14 14 0 0 1 14 14v270a14 14 0 0 1-14 14H98z" fill="#0a226b"/>
+      <path d="M84 48h230a14 14 0 0 1 14 14v270a14 14 0 0 1-14 14H84z" fill="#fff"/>
+      <path d="M74 42h226a14 14 0 0 1 14 14v270a14 14 0 0 1-14 14H74z" fill="#ffe3e8"/>
+      <path d="M74 42h22v298H74z" fill="#f4b6c2"/>
+      <g fill="#f0708a"><circle cx="205" cy="190" r="35"/><circle cx="249" cy="222" r="35"/><circle cx="232" cy="274" r="35"/><circle cx="178" cy="274" r="35"/><circle cx="161" cy="222" r="35"/></g>
+      <g fill="#ff9fb0"><circle cx="205" cy="206" r="24"/><circle cx="234" cy="227" r="24"/><circle cx="223" cy="261" r="24"/><circle cx="187" cy="261" r="24"/><circle cx="176" cy="227" r="24"/></g>
+      <circle cx="205" cy="237" r="17" fill="#ffd34d"/>
+      <text x="205" y="98" text-anchor="middle" font-size="34" font-weight="700" fill="#0e2c86">영순은행</text>
+      <text x="205" y="130" text-anchor="middle" font-size="20" font-weight="700" fill="#0e2c86">유영순 님 통장</text>
+    </g>
+  </svg>
+</section>
+
+<section id="party" hidden data-act="다음" data-say="팔순을 축하드립니다. 아래 빨간 버튼을 눌러 주세요." style="background:#ffe3e8">
+  <div><h1 tabindex="-1">팔순을<br>축하드립니다</h1><p>유영순 님의 여든 번째 생신을<br>온 가족이 축하합니다.</p></div>
+  <svg viewBox="0 0 400 400" role="img" aria-label="숫자 80 초가 꽂힌 생일 케이크">
+    <ellipse cx="200" cy="362" rx="176" ry="18" fill="#f4b6c2"/>
+    <g font-size="118" font-weight="700" text-anchor="middle" fill="#1640b8"><text x="160" y="180">8</text><text x="240" y="180">0</text></g>
+    <g class="flame"><path d="M160 48c16 20 14 38 0 38s-16-18 0-38z" fill="#ff8a1f"/><path d="M160 64c7 10 6 18 0 18s-7-8 0-18z" fill="#ffe27a"/></g>
+    <g class="flame"><path d="M240 48c16 20 14 38 0 38s-16-18 0-38z" fill="#ff8a1f"/><path d="M240 64c7 10 6 18 0 18s-7-8 0-18z" fill="#ffe27a"/></g>
+    <rect x="100" y="180" width="200" height="84" rx="14" fill="#fff"/>
+    <path d="M100 194a14 14 0 0 1 14-14h172a14 14 0 0 1 14 14v14c0 20-28 20-28 0 0 26-30 26-30 0 0 18-28 18-28 0 0 28-30 28-30 0 0 18-28 18-28 0 0 26-28 26-28 0 0 18-28 18-28 0z" fill="#f0708a"/>
+    <rect x="50" y="260" width="300" height="100" rx="16" fill="#fff"/>
+    <path d="M50 276a16 16 0 0 1 16-16h268a16 16 0 0 1 16 16v14c0 24-38 24-38 0 0 30-38 30-38 0 0 20-36 20-36 0 0 30-38 30-38 0 0 20-38 20-38 0 0 30-38 30-38 0 0 20-36 20-36 0 0 24-38 24-38 0z" fill="#ff9fb0"/>
+    <path d="M300 200v64h50v80a16 16 0 0 1-16 16h-30z" fill="#101828" opacity=".07"/>
+  </svg>
+</section>
+
+<section id="guide" class="mid" hidden data-act="본인인증 시작하기" data-say="본인인증을 완료하시면 현금이 인출됩니다. 사진 석 장을 보고, 이름을 맞혀 주세요.">
+  <div><h1 tabindex="-1">본인인증을 완료하시면<br>현금이 인출됩니다</h1><p>사진 3장을 보고<br>누구인지 이름을 맞혀 주세요.</p></div>
+  <svg viewBox="0 0 400 400" role="img" aria-label="현금이 나오는 인출구"><use href="#cashart"/></svg>
+</section>
+
+<style>
+#quiz{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#fff;align-items:stretch;padding-block:calc(var(--u)*2);height:100%;min-height:min-content;grid-template-rows:minmax(0,1fr)}
+#frame{background:var(--sky);border-radius:18px;overflow:hidden;position:relative;min-height:190px;display:grid;place-items:center}
+#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#quiz .side{align-content:center;gap:calc(var(--u)*1.5);text-align:center}
+#quiz h1{font-size:max(25px,calc(var(--u)*3.8))}
+#stage{display:flex;justify-content:center;gap:10px;align-items:center;font-weight:700;color:var(--blue);font-size:max(19px,calc(var(--u)*2.5))}
+#stage i{width:max(34px,calc(var(--u)*5));height:12px;border-radius:6px;background:#c9d2e6}
+#stage i.on{background:var(--blue)}
+#entry{display:flex;justify-content:center;align-items:center;gap:12px}
+#slots{display:flex;gap:10px}
+#slots b{width:max(58px,calc(var(--u)*8.500));height:max(58px,calc(var(--u)*8.500));border:4px solid #9fb0d8;border-radius:14px;display:grid;place-items:center;font-size:max(34px,calc(var(--u)*5.400));line-height:1}
+#slots b.full{border-color:var(--blue);background:var(--sky)}
+#keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#keys button,#back{border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:700;min-height:max(56px,calc(var(--u)*7.500));font-size:max(28px,calc(var(--u)*4.400));line-height:1}
+#keys button:active{background:var(--blue)}
+#back{background:#e6e9f1;color:var(--ink);font-size:max(20px,calc(var(--u)*2.700));min-height:max(58px,calc(var(--u)*7));padding:0 .8em}
+#typed{width:100%;border:4px solid var(--blue);border-radius:14px;text-align:center;font-weight:700;font-size:max(34px,calc(var(--u)*5.400));padding:.25em;-webkit-user-select:text;user-select:text;background:#fff}
+#msg{min-height:1.45em;font-weight:700;color:var(--blue);font-size:max(20px,calc(var(--u)*2.800))}
+#right{display:grid;gap:calc(var(--u)*2);justify-items:center}
+#right svg{width:calc(var(--u)*16);min-width:84px}
+@media(max-aspect-ratio:1/1){#quiz{--u:min(1.35vw,.78vh);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}}
+</style>
+<section id="quiz" hidden data-act="확인">
+  <div id="frame"><img id="pic" alt="이름을 맞힐 사진" hidden><p id="nopic" style="padding:16px;text-align:center">아직 사진이 없습니다.<br>위쪽 ‘사진 넣기’를 눌러 주세요.</p></div>
+  <div class="side">
+    <div id="stage"></div>
+    <div id="ask" style="display:grid;gap:inherit">
+      <h1 tabindex="-1">사진 속 주인공의<br>이름을 입력해 주세요</h1>
+      <div id="entry"><div id="slots" aria-live="polite"></div><button id="back" type="button">지우기</button></div>
+      <input id="typed" aria-label="이름" autocomplete="off" maxlength="10" enterkeyhint="done" hidden>
+      <div id="msg" role="status"></div>
+      <div id="keys"></div>
+    </div>
+    <div id="right" hidden>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1640b8"/><path d="M27 52l16 16 31-35" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 id="yes" tabindex="-1"></h1>
+    </div>
+  </div>
+</section>
+
+<style>
+.slide{animation:slide 2.6s ease-in-out infinite}
+@keyframes slide{0%,12%{transform:translateY(110px)}60%,85%{transform:translateY(0)}100%{transform:translateY(110px)}}
+.flame{animation:flick 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{to{transform:scale(.9,1.12)}}
+.notes{animation:out 1.6s ease-out both}
+@keyframes out{from{transform:translateY(-150px)}}
+</style>
+<section id="done" class="blue" hidden data-say="본인인증이 완료되었습니다. 카드 투입구에 카드를 깊숙이 넣어 주세요.">
+  <div><p style="font-weight:700">본인인증이 완료되었습니다</p><h1 tabindex="-1">카드 투입구에<br>카드를 깊숙이<br>넣어 주세요</h1></div>
+  <svg viewBox="0 0 400 400" role="img" aria-label="카드를 투입구에 넣는 그림">
+    <defs><clipPath id="below"><rect x="0" y="112" width="400" height="288"/></clipPath></defs>
+    <rect x="50" y="40" width="300" height="112" rx="20" fill="#dfe8ff"/><rect x="50" y="128" width="300" height="24" rx="12" fill="#9fb0d8"/>
+    <rect x="84" y="98" width="232" height="18" rx="9" fill="#101828"/>
+    <text x="200" y="80" text-anchor="middle" font-size="25" font-weight="700" fill="#0e2c86">카드 투입구</text>
+    <g clip-path="url(#below)"><g class="slide">
+      <rect x="110" y="58" width="180" height="220" rx="16" fill="#fff"/><path d="M110 74a16 16 0 0 1 16-16h148a16 16 0 0 1 16 16v96H110z" fill="#ff9fb0"/>
+      <rect x="180" y="126" width="40" height="32" rx="6" fill="#ffd34d"/>
+      <text x="200" y="212" text-anchor="middle" font-size="25" font-weight="700" fill="#0e2c86">영순은행</text><text x="200" y="244" text-anchor="middle" font-size="20" font-weight="700" fill="#0e2c86">유영순 님</text>
+    </g></g>
+  </svg>
+</section>
+
+<section id="cash" hidden data-say="현금을 받아 주세요." style="background:#ffe3e8">
+  <div><h1 tabindex="-1">현금을<br>받아 주세요</h1><p id="wish" style="white-space:pre-line;overflow-wrap:anywhere"></p></div>
+  <svg viewBox="0 0 400 400" role="img" aria-label="인출구에서 나온 현금">
+    <defs><g id="cashart">
+      <rect x="30" y="40" width="340" height="110" rx="20" fill="#0e2c86"/><text x="200" y="88" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">현금 나오는 곳</text>
+      <rect x="60" y="112" width="280" height="20" rx="10" fill="#050f33"/>
+      <svg x="0" y="122" width="400" height="278" viewBox="0 122 400 278"><g class="notes">
+        <g transform="rotate(5 200 122)"><rect x="96" y="60" width="208" height="290" rx="8" fill="#e8b93a"/></g>
+        <g transform="rotate(-4 200 122)"><rect x="96" y="60" width="208" height="290" rx="8" fill="#f3cb58"/></g>
+        <rect x="96" y="60" width="208" height="286" rx="8" fill="#ffe08a"/><rect x="110" y="74" width="180" height="258" rx="4" fill="none" stroke="#b9851a" stroke-width="3"/>
+        <circle cx="200" cy="226" r="58" fill="#fff4cf"/><text x="200" y="220" text-anchor="middle" font-size="30" font-weight="700" fill="#7a5200">팔순</text><text x="200" y="254" text-anchor="middle" font-size="30" font-weight="700" fill="#7a5200">축하</text>
+        <text x="200" y="318" text-anchor="middle" font-size="21" font-weight="700" fill="#7a5200">영순은행</text>
+      </g></svg>
+    </g></defs>
+    <use href="#cashart"/>
+  </svg>
+</section>
+<div id="confetti" aria-hidden="true"></div>
+</main>
+
+<style>
+#confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#confetti i{position:absolute;top:-30px;width:12px;height:20px;border-radius:3px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){#confetti{display:none}}
+footer{background:#fff;padding:calc(var(--u)*1.4) max(16px,4vw) max(calc(var(--u)*2),14px);display:grid;justify-items:center;gap:calc(var(--u)*.8)}
+#point{display:flex;align-items:center;gap:.5em;font-weight:700;font-size:max(20px,calc(var(--u)*2.800))}
+#point svg{width:1.3em;height:1.3em;animation:bob .9s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+#go{width:100%;max-width:1100px;border:0;border-radius:20px;background:var(--red);color:#fff;font-weight:700;line-height:1.15;font-size:max(30px,calc(var(--u)*5));min-height:max(76px,calc(var(--u)*11));position:relative}
+#go::after{content:"";position:absolute;inset:0;border-radius:20px;border:6px solid var(--red);animation:ring 1.5s ease-out infinite;pointer-events:none}
+@keyframes ring{to{transform:scale(1.03,1.25);opacity:0}}
+#go:active{background:#a92411}
+#go:disabled{background:#e6e9f1;color:#3b4660;cursor:default}
+#go:disabled::after{display:none}
+#again{background:none;border:0;min-height:44px;padding:0 20px;text-decoration:underline;color:#3b4660;font-size:18px}
+</style>
+<footer>
+  <div id="point"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v17M4 12l8 8 8-8" fill="none" stroke="#d4321c" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>빨간 버튼을 눌러 주세요</span></div>
+  <button id="go" type="button">여기를 눌러 주세요</button>
+  <button id="again" type="button" hidden>처음 화면으로</button>
+</footer>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100% - 24px);color:var(--ink);background:#fff;overflow:auto}
+dialog::backdrop{background:rgba(5,15,51,.7)}
+#panel{padding:22px;display:grid;gap:20px}
+#panel h2{margin:0;font-size:26px;line-height:1.2}
+#panel p{font-size:16px}
+#panel h3{margin:0 0 8px;font-size:18px}
+#picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick label{position:relative;display:grid;place-items:center;height:150px;border:2px dashed var(--blue);border-radius:12px;background:var(--sky);color:var(--deep);font-weight:700;cursor:pointer;overflow:hidden;text-align:center}
+.pick label:focus-within{outline:4px solid #ffb800}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--sky)}
+#panel button{min-height:44px;border-radius:10px;border:2px solid var(--deep);background:#fff;color:var(--deep);font-weight:700;padding:0 16px}
+#panel button.main{background:var(--deep);color:#fff}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px}
+.opt input{width:22px;height:22px;accent-color:var(--blue)}
+#wishin{width:100%;border:2px solid #9fb0d8;border-radius:10px;padding:10px;font-size:17px;-webkit-user-select:text;user-select:text;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div id="panel">
+  <div><h2 id="dt">준비 설정</h2><p>칸을 눌러 사진을 고르세요. 바로 저장됩니다.</p></div>
+  <div><div id="picks"></div><p id="stat" role="status" style="margin-top:10px;font-weight:700"></p></div>
+  <div><h3>이름 입력 방법</h3>
+    <label class="opt"><input type="radio" name="mode" id="m-tile" value="tile"> 큰 글자 버튼 누르기 (할머니께 추천)</label>
+    <label class="opt"><input type="radio" name="mode" id="m-type" value="type"> 키보드로 직접 쓰기</label></div>
+  <div><h3>음성 안내</h3><label class="opt"><input type="checkbox" id="voice"> 화면 안내를 소리로 읽어 주기</label></div>
+  <div><h3><label for="wishin">마지막 화면의 가족 인사말</label></h3><textarea id="wishin" rows="2" maxlength="100"></textarea></div>
+  <div class="row"><button class="main" id="close" type="button">처음 화면으로 시작</button><button id="full" type="button">전체 화면</button><claude-share></claude-share><span id="fmsg" role="status"></span></div>
+  <p>사진을 모두 넣으면 ‘사진 넣기’ 버튼은 사라집니다. 설정을 다시 열려면 왼쪽 위 ‘영순은행’을 빠르게 5번 누르세요. 카드 안내 화면에서 ‘영순은행’을 한 번 누르면 가족 인사말 화면이 나옵니다.</p>
+</div></dialog>
+
+<script>
+{
+const Q=['김규현','김도율','김정기'];          // 본인인증 정답 (사진 순서대로)
+const POOL=[...'규현도율정기영수민지'];
+const $=id=>document.getElementById(id), KEY='youngsoon-atm';
+const order=['home','party','guide','quiz','done','cash'];
+const cfg={photos:[null,null,null],mode:'tile',voice:true,wish:'유영순 님, 사랑합니다.\n오래오래 건강하세요!'};
+let step='home',q=0,val='',wrong=0,solved=false,last=0;
+
+/* ---------- 저장: 이 기기 + 내 계정 ---------- */
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+let db=null,assets=null,dirty=false,busy=Promise.resolve();
+const keepLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg));return true}catch{return false}};
+const ready=(async()=>{
+  if(!self.claude?.use)return;
+  [db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);
+  if(!db)return;
+  const s=await db.doc('config/atm').get();
+  if(s.exists&&!dirty){
+    const r=s.data();
+    cfg.photos=cfg.photos.map((p,i)=>{const id=r['p'+i];return id?(p?.id===id?p:{id,src:'/_blob/'+id}):(p?.id?null:p)});
+    if(r.mode)cfg.mode=r.mode;if(typeof r.voice==='boolean')cfg.voice=r.voice;if(typeof r.wish==='string')cfg.wish=r.wish;
+    keepLocal();sync();
+  }
+})().catch(()=>{db=null});
+function save(){
+  dirty=true;const local=keepLocal();
+  busy=busy.then(async()=>{
+    await ready;
+    let cloud=false;
+    if(db)try{
+      for(const p of cfg.photos)if(p&&!p.id&&assets){const b=blobOf(p.src);p.id=(await assets.upload(b)).id}
+      keepLocal();
+      const d={mode:cfg.mode,voice:cfg.voice,wish:cfg.wish};
+      cfg.photos.forEach((p,i)=>d['p'+i]=p?.id||null);
+      await db.doc('config/atm').set(d);cloud=cfg.photos.every(p=>!p||p.id);
+    }catch{}
+    $('stat').textContent=cloud?'저장했습니다. 같은 계정으로 연 다른 기기에서도 보입니다.':local?'이 기기에만 저장했습니다. ATM으로 쓸 기기에서 사진을 넣어 주세요.':'저장하지 못했습니다. 화면을 닫으면 사진이 사라집니다.';
+  });
+}
+function blobOf(u){const [h,b]=u.split(','),s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:h.match(/:(.*?);/)[1]})}
+function shrink(file){return new Promise((ok,no)=>{
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};
+  im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+
+/* ---------- 소리 ---------- */
+let ac;
+function beep(...f){try{ac??=new (self.AudioContext||self.webkitAudioContext)();ac.resume();f.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.frequency.value=hz;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch{}}
+function say(t){try{speechSynthesis.cancel();if(!cfg.voice||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}catch{}}
+
+/* ---------- 화면 이동 ---------- */
+function show(s,quiet){
+  step=s;last=Date.now();
+  order.forEach(id=>$(id).hidden=id!==s);
+  document.querySelector('main').scrollTop=0;
+  if(s==='quiz')ask();
+  const wait=s==='done'||s==='cash';document.querySelector('footer').hidden=s==='done';
+  $('go').hidden=wait;$('point').hidden=wait;$('point').style.visibility='';$('again').hidden=s!=='cash';
+  if(s!=='quiz'){$('go').disabled=false;$('go').textContent=$(s).dataset.act||'';$('point').lastElementChild.textContent='빨간 버튼을 눌러 주세요'}
+  if(s==='cash')$('wish').textContent=cfg.wish;
+  party(s==='party'||s==='cash');
+  if(!quiet){if(s!=='quiz'){$(s).querySelector('h1').focus({preventScroll:true});say($(s).dataset.say+(s==='cash'?' '+cfg.wish:''))}}
+}
+function party(on){
+  const col=['#1640b8','#f0708a','#ffd34d','#fff','#ff8a1f'];
+  $('confetti').innerHTML=on?Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;background:${col[i%5]};animation-duration:${4+i%5}s;animation-delay:-${(i*13)%80/10}s"></i>`).join(''):'';
+}
+
+/* ---------- 본인인증 ---------- */
+function ask(){
+  val='';wrong=0;solved=false;$('msg').textContent='';$('typed').value='';
+  const p=cfg.photos[q];
+  $('pic').hidden=!p;$('nopic').hidden=!!p;if(p)$('pic').src=p.src;
+  $('stage').innerHTML=`본인인증 ${q+1} / 3 `+Q.map((_,i)=>`<i class="${i<=q?'on':''}"></i>`).join('');
+  $('ask').hidden=false;$('right').hidden=true;
+  const tile=cfg.mode!=='type';
+  $('entry').hidden=$('keys').hidden=!tile;$('typed').hidden=tile;
+  const a=[...new Set(Q[q])];
+  $('keys').innerHTML=[...a,...POOL.filter(c=>!a.includes(c)).slice(0,8-a.length)].sort((x,y)=>x.localeCompare(y,'ko')).map(c=>`<button type="button">${c}</button>`).join('');
+  draw();say((q+1)+'번째 사진입니다. 사진 속 주인공의 이름을 입력해 주세요.');
+  $('quiz').querySelector('h1').focus({preventScroll:true});
+}
+function draw(){
+  const n=Q[q].length;
+  $('slots').innerHTML=Array.from({length:n},(_,i)=>`<b class="${val[i]?'full':''}">${val[i]||''}</b>`).join('');
+  const type=cfg.mode==='type',ok=solved||(type?clean($('typed').value).length>0:val.length===n);
+  $('go').disabled=!ok;
+  $('go').textContent=solved?(q<2?'다음 사진 보기':'본인인증 완료하기'):ok?'확인':type?'이름을 써 주세요':'이름 글자를 눌러 주세요';
+  $('point').style.visibility=ok?'':'hidden';$('point').lastElementChild.textContent='빨간 버튼을 눌러 주세요';
+}
+const clean=s=>s.normalize('NFC').replace(/\s/g,'');
+function check(){
+  const a=Q[q],v=cfg.mode==='type'?clean($('typed').value):val;
+  if(v===a){
+    solved=true;$('typed').blur();$('ask').hidden=true;$('right').hidden=false;
+    $('yes').innerHTML='맞았습니다!<br>'+a;$('yes').focus({preventScroll:true});
+    beep(660,880);say('맞았습니다. '+a+' 입니다.');draw();return;
+  }
+  wrong++;beep(300);
+  const h=wrong<2?'':a.slice(0,Math.min(wrong-1,a.length-1));
+  val=h;$('typed').value=h;
+  const m=h?(h.length<2?`첫 글자는 ‘${h}’입니다`:`‘${h}’ 다음 글자를 넣어 주세요`):'사진을 한 번 더 천천히 봐 주세요';
+  $('msg').textContent=m;say(h?m:'아쉽습니다. '+m);draw();
+}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||val.length>=Q[q].length)return;val+=b.textContent;beep(520);draw()});
+$('back').addEventListener('click',()=>{val=val.slice(0,-1);beep(400);draw()});
+$('typed').addEventListener('input',draw);
+$('typed').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!$('go').disabled){e.preventDefault();check()}});
+
+$('go').addEventListener('click',()=>{
+  if(Date.now()-last<600)return;                // 두 번 연속 눌러도 화면을 건너뛰지 않음
+  last=Date.now();
+  if(step==='quiz'){
+    if(!solved)return check();
+    if(q<2){q++;return show('quiz')}
+    beep(660,880,1100);return show('done');
+  }
+  if(step==='guide')q=0;
+  beep(600);show(order[order.indexOf(step)+1]);
+});
+$('again').addEventListener('click',()=>{q=0;show('home')});
+
+/* ---------- 설정 창 ---------- */
+function sync(){
+  $('setup').hidden=cfg.photos.every(Boolean);
+  cfg.photos.forEach(p=>{if(p)new Image().src=p.src});
+  $('picks').innerHTML=Q.map((n,i)=>`<div class="pick"><b>${i+1}번 사진: ${n}</b><label><span>눌러서<br>사진 고르기</span><img alt="" hidden><input type="file" accept="image/*" id="file${i}" data-i="${i}" aria-label="${n} 사진 고르기"></label><button type="button" data-del="${i}" ${cfg.photos[i]?'':'hidden'}>사진 빼기</button></div>`).join('');
+  $('picks').querySelectorAll('img').forEach((im,i)=>{const p=cfg.photos[i];if(p){im.src=p.src;im.hidden=false}});
+  $('m-tile').checked=cfg.mode!=='type';$('m-type').checked=cfg.mode==='type';$('voice').checked=cfg.voice;
+  if(document.activeElement!==$('wishin'))$('wishin').value=cfg.wish;
+  if(step==='quiz'&&!solved){const p=cfg.photos[q];$('pic').hidden=!p;$('nopic').hidden=!!p;if(p)$('pic').src=p.src}
+}
+const open=()=>{say('');sync();if(!$('dlg').open)$('dlg').showModal()};
+$('setup').addEventListener('click',open);
+let taps=[];
+$('logo').addEventListener('click',()=>{const t=Date.now();taps=[...taps.filter(x=>t-x<2500),t];if(taps.length>=5){taps=[];open()}else if(step==='done'&&t-last>600){beep(660,880,1100);show('cash')}});
+$('picks').addEventListener('change',async e=>{
+  const f=e.target.files?.[0],i=+e.target.dataset.i;if(!f)return;
+  $('stat').textContent='사진을 저장하는 중입니다…';
+  try{cfg.photos[i]={src:await shrink(f)};sync();save()}
+  catch{$('stat').textContent='이 사진은 열 수 없습니다. JPG나 PNG 사진으로 다시 골라 주세요.'}
+});
+$('picks').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){cfg.photos[+b.dataset.del]=null;sync();save()}});
+$('m-tile').addEventListener('change',()=>{cfg.mode='tile';save()});
+$('m-type').addEventListener('change',()=>{cfg.mode='type';save()});
+$('voice').addEventListener('change',e=>{cfg.voice=e.target.checked;save()});
+$('wishin').addEventListener('change',e=>{cfg.wish=e.target.value;save()});
+$('close').addEventListener('click',()=>{$('dlg').close();q=0;show('home')});
+$('full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();$('fmsg').textContent=''}catch{$('fmsg').textContent='이 기기에서는 브라우저 메뉴의 전체 화면을 써 주세요.'}});
+
+const h=self.claude?.hot;
+h?.snapshot?.(()=>({step,q}));
+const start=d=>{sync();q=d?.q||0;show(order.includes(d?.step)?d.step:'home',true)};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
